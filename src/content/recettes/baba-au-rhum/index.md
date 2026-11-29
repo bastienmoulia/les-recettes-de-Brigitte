@@ -9,6 +9,7 @@ cuisson: 25
 portions: 6
 valeursApproximatives: true
 brouillon: false
+anecdote: Le gâteau préféré de Papichou !
 ---
 ## Ingrédients
 
