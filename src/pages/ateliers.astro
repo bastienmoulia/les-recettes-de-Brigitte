@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import illustrationAtelier from '../assets/atelier-patisserie-gouache.png';
 import { datesAteliers, urlInscription } from '../data/ateliers';
 import Site from '../layouts/Site.astro';
 import { dateLongue } from '../lib/dates';
@@ -17,6 +19,8 @@ if (formulaire && formulaire.protocol !== 'https:') {
   <p class="sur-titre">En cuisine, ensemble</p>
   <h1>Ateliers cuisine</h1>
   <p class="intro">{description}</p>
+  <Image class="atelier-illustration" src={illustrationAtelier}
+    alt="Illustration en gouache de cinq personnes préparant des tartes aux fruits autour d’une table." />
   <section aria-labelledby="dates">
     <h2 id="dates">Prochaines dates</h2>
     {dates.length ? <ul>
@@ -35,5 +39,6 @@ if (formulaire && formulaire.protocol !== 'https:') {
 </Site>
 
 <style>
+  .atelier-illustration { width: 100%; height: auto; margin-block: 1.5rem 2rem; border-radius: .75rem; }
   iframe { display: block; width: 100%; min-height: 36rem; border: 1px solid var(--filet); border-radius: .5rem; background: var(--papier); }
 </style>

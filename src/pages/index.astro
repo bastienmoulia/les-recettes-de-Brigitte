@@ -1,21 +1,26 @@
 ---
+import { Image } from 'astro:assets';
 import CartesRecettes from '../components/CartesRecettes.astro';
 import Site from '../layouts/Site.astro';
 import { recettesPubliees } from '../lib/recettes';
 import { chemin } from '../lib/urls';
+import portraitBrigitte from '../assets/portrait-brigitte-gouache.png';
 
 const recettes = (await recettesPubliees()).slice(0, 3);
 ---
 
 <Site titre="Les recettes de Brigitte" description="Un carnet de recettes familiales à partager et des ateliers pour cuisiner ensemble.">
   <section class="accueil" aria-labelledby="titre">
-    <p class="sur-titre">Carnet de cuisine familial</p>
-    <h1 id="titre">Les recettes de Brigitte</h1>
-    <p class="intro">Un carnet pour garder les recettes de famille à portée de main, les transmettre et se retrouver autour de la table.</p>
-    <div class="actions">
-      <a class="bouton" href={chemin('recettes')}>Feuilleter les recettes</a>
-      <a href={chemin('ateliers')}>Découvrir les ateliers</a>
+    <div class="accueil-texte">
+      <p class="sur-titre">Carnet de cuisine familial</p>
+      <h1 id="titre">Les recettes de Brigitte</h1>
+      <p class="intro">Un carnet pour garder les recettes de famille à portée de main, les transmettre et se retrouver autour de la table.</p>
+      <div class="actions">
+        <a class="bouton" href={chemin('recettes')}>Feuilleter les recettes</a>
+        <a href={chemin('ateliers')}>Découvrir les ateliers</a>
+      </div>
     </div>
+    <Image class="portrait" src={portraitBrigitte} alt="Portrait de Brigitte en gouache, souriante avec son carnet de recettes." />
   </section>
   <section aria-labelledby="dernieres">
     <h2 id="dernieres">Dernières recettes</h2>
@@ -24,7 +29,12 @@ const recettes = (await recettesPubliees()).slice(0, 3);
 </Site>
 
 <style>
-  .accueil { padding: clamp(1.5rem, 5vw, 3.5rem); background: var(--doux); border-radius: 1rem; }
-  .accueil .sur-titre { margin-top: 0; }
+  .accueil { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, .8fr); align-items: center; gap: clamp(1.5rem, 4vw, 3rem); padding: clamp(1.5rem, 5vw, 3.5rem); background: var(--doux); border-radius: 1rem; }
+  .accueil-texte .sur-titre { margin-top: 0; }
+  .portrait { width: 100%; max-height: 36rem; object-fit: contain; border-radius: .75rem; }
   .actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: .75rem 1.35rem; }
+  @media (max-width: 42rem) {
+    .accueil { grid-template-columns: 1fr; }
+    .portrait { max-height: 30rem; }
+  }
 </style>
