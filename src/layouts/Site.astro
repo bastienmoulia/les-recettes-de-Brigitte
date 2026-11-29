@@ -21,6 +21,7 @@ const nav = [['', 'Accueil'], ['recettes', 'Recettes'], ['ateliers', 'Ateliers']
     <title>{titre === nom ? nom : `${titre} · ${nom}`}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`${chemin()}favicon.svg`} />
   </head>
   <body>
     <a class="skip" href="#contenu">Aller au contenu</a>
