@@ -1,7 +1,7 @@
 ---
-titre: Baba au rhum 2
+titre: Baba au rhum
 identifiant: baba-au-rhum
-description: Un baba au rhum arrosé de sirop.
+description: Un baba au rhum bien arrosé de sirop.
 categorie: dessert
 date: 2026-11-29
 preparation: 15
