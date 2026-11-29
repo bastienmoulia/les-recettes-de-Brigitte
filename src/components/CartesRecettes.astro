@@ -23,7 +23,7 @@ const { recettes } = Astro.props as { recettes: Recette[] };
 
 <style>
   .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; list-style: none; padding: 0; }
-  .carte { overflow: hidden; border: 1px solid var(--filet); border-radius: .75rem; background: var(--papier); border-top: .3rem solid var(--accent); }
+  .carte { overflow: hidden; border: 1px solid var(--filet); border-radius: .75rem; background: var(--papier); }
   .carte img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .carte > div { padding: 1.25rem; }
   .carte p { margin: 0; }

@@ -2,6 +2,8 @@
 
 Site statique en français pour partager des recettes familiales et annoncer des ateliers cuisine.
 
+Le thème clair ou sombre suit automatiquement les préférences de l’appareil. L’impression des recettes reste en clair.
+
 ## Lancer le site
 
 Utilisez Node.js 22.23.4 ou ultérieur et la version de pnpm indiquée par `packageManager` dans `package.json`. Si pnpm n’est pas encore accessible et que Corepack est disponible, lancez `corepack enable`.
@@ -53,4 +55,4 @@ Pour ouvrir les inscriptions, renseignez `urlInscription` avec l’URL HTTPS pub
 
 Respectez les limites de **100 Mo par fichier** dans le dépôt et de **1 Go pour le site publié**. Compressez les médias, en particulier les MP4, et vérifiez la taille de `dist/` avant la publication.
 
-Avant la mise en ligne, remplacez `[auteur]` dans `LICENSE` par le nom autorisé du titulaire des droits. La page « Conditions d’utilisation » reprend ce fichier automatiquement.
+Avant la mise en ligne, remplacez `[auteur]` dans `LICENSE` par le nom autorisé du titulaire des droits.

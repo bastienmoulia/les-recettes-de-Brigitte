@@ -5,11 +5,29 @@
   --texte: #30261f;
   --attenue: #625448;
   --accent: #913d2b;
+  --sur-accent: #ffffff;
+  --accent-survol: #702d20;
   --filet: #d7c6b5;
   --doux: #f0e2d1;
   --vert: #414e33;
   --serif: Georgia, "Times New Roman", serif;
   font: 1.0625rem/1.6 system-ui, sans-serif;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --fond: #211b17;
+    --papier: #2b231e;
+    --texte: #f4e8db;
+    --attenue: #cbb8a6;
+    --accent: #e5a18b;
+    --sur-accent: #281914;
+    --accent-survol: #f0b29d;
+    --filet: #665345;
+    --doux: #372b23;
+    --vert: #b8c59f;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -28,7 +46,6 @@ main { flex: 1; padding-block: clamp(2rem, 6vw, 4.5rem); }
 .skip { position: absolute; z-index: 1; inset: .5rem auto auto .5rem; padding: .5rem 1rem; background: var(--papier); }
 .skip:not(:focus) { clip-path: inset(50%); }
 .site-header { border-bottom: 1px solid var(--filet); background: var(--papier); }
-.site-footer { border-top: 1px solid var(--filet); }
 .barre { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; padding-block: 1rem; }
 .barre ul { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; list-style: none; padding: 0; margin: 0; }
 .barre a { color: inherit; }
@@ -36,7 +53,7 @@ main { flex: 1; padding-block: clamp(2rem, 6vw, 4.5rem); }
 [aria-current] { font-weight: bold; }
 .sur-titre { color: var(--vert); font-size: .82rem; font-weight: bold; letter-spacing: .12em; text-transform: uppercase; }
 .intro { font-size: 1.18rem; color: var(--attenue); }
-.bouton { display: inline-block; border: 1px solid var(--accent); border-radius: .45rem; padding: .55rem 1rem; background: var(--accent); color: white; font: inherit; font-weight: bold; cursor: pointer; }
-.bouton:hover { background: #702d20; }
+.bouton { display: inline-block; border: 1px solid var(--accent); border-radius: .45rem; padding: .55rem 1rem; background: var(--accent); color: var(--sur-accent); font: inherit; font-weight: bold; text-decoration: none; cursor: pointer; }
+.bouton:hover { background: var(--accent-survol); }
 .prose { max-width: 70ch; }
 .prose li + li { margin-top: .5rem; }

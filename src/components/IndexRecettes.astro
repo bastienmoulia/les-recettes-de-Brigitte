@@ -29,6 +29,8 @@ const description = categorie ? `Les recettes de la catégorie ${titre.toLowerCa
 
 <style>
   .filtres { list-style: none; margin-block: 1.5rem 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .65rem; }
-  .filtres a { display: block; background: var(--papier); border: 1px solid var(--filet); border-radius: 2rem; padding: .45rem 1rem; }
-  .filtres [aria-current] { background: var(--accent); color: white; border-color: var(--accent); }
+  .filtres a { display: block; background: var(--papier); border: 1px solid var(--filet); border-radius: 2rem; padding: .45rem 1rem; text-decoration: none; }
+  .filtres a:not([aria-current]):hover { background: var(--doux); border-color: var(--accent); }
+  .filtres [aria-current] { background: var(--accent); color: var(--sur-accent); border-color: var(--accent); }
+  .filtres [aria-current]:hover { background: var(--accent-survol); border-color: var(--accent-survol); }
 </style>

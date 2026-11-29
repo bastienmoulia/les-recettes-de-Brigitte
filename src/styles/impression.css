@@ -1,7 +1,7 @@
 @media print {
   @page { margin: 1.5cm; }
   html body { display: block; background: white; color: black; font-size: 11pt; }
-  .site-header, .site-footer, .skip, .medias, article img { display: none; }
+  .site-header, .skip, .medias, article img { display: none; }
   main.cadre { width: auto; padding: 0; }
   article.prose { max-width: none; }
   article h1 { font-size: 23pt; }
