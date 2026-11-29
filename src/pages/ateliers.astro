@@ -19,14 +19,14 @@ if (formulaire && formulaire.protocol !== 'https:') {
   <p class="sur-titre">En cuisine, ensemble</p>
   <h1>Ateliers cuisine</h1>
   <p class="intro">{description}</p>
-  <Image class="atelier-illustration" src={illustrationAtelier}
-    alt="Illustration en gouache de cinq personnes préparant des tartes aux fruits autour d’une table." />
   <section aria-labelledby="dates">
     <h2 id="dates">Prochaines dates</h2>
     {dates.length ? <ul>
       {dates.map(({ date, intitule }) => <li><time datetime={date}>{dateLongue(date)}</time>{intitule ? ` — ${intitule}` : ''}</li>)}
     </ul> : <p>Aucune prochaine date annoncée.</p>}
   </section>
+  <Image class="atelier-illustration" src={illustrationAtelier}
+    alt="Illustration en gouache de cinq personnes préparant des tartes aux fruits autour d’une table." />
   <section aria-labelledby="inscription">
     <h2 id="inscription">Inscriptions</h2>
     {formulaire ? <>

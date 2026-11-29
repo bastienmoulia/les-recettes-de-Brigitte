@@ -35,6 +35,6 @@ const recettes = (await recettesPubliees()).slice(0, 3);
   .actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: .75rem 1.35rem; }
   @media (max-width: 42rem) {
     .accueil { grid-template-columns: 1fr; }
-    .portrait { max-height: 30rem; }
+    .portrait { width: auto; height: 18rem; margin-inline: auto; }
   }
 </style>
