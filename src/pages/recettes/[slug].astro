@@ -15,11 +15,15 @@ const { recette } = Astro.props;
 const { data } = recette;
 const { Content } = await render(recette);
 const iso = data.date.toISOString().slice(0, 10);
+const lienEdition = `https://app.pagescms.org/bastienmoulia/les-recettes-de-brigitte/main/collection/recettes/edit/${encodeURIComponent(`src/content/recettes/${recette.id}/index.md`)}`;
 ---
 
 <Site titre={data.titre} description={data.description}>
   <article class="prose">
-    <header>
+    <header class="entete">
+      <a class="modifier" href={lienEdition} target="_blank" rel="noopener noreferrer" title="Modifier la recette" aria-label="Modifier la recette (nouvel onglet)">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </a>
       <p class="sur-titre"><a href={chemin(`recettes/categorie/${data.categorie}`)}>{categories[data.categorie]}</a></p>
       <h1>{data.titre}</h1>
       <p class="intro">{data.description}</p>
@@ -38,6 +42,10 @@ const iso = data.date.toISOString().slice(0, 10);
 </Site>
 
 <style>
+  .entete { position: relative; }
+  .modifier { position: absolute; top: 0; right: 0; display: inline-flex; padding: .4rem; border-radius: 50%; color: inherit; opacity: .35; transition: opacity .2s; }
+  .modifier:hover, .modifier:focus-visible { opacity: 1; background: var(--doux); }
+  @media print { .modifier { display: none; } }
   .details { display: flex; flex-wrap: wrap; gap: .75rem 2rem; background: var(--doux); border-radius: .5rem; padding: 1rem; }
   .details dt { font-weight: bold; }
   .details dd { margin: 0; }
