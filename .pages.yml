@@ -1,0 +1,140 @@
+media:
+  - name: medias_recettes
+    label: Médias des recettes
+    input: src/content/recettes
+    output: .
+    extensions: [jpg, jpeg, png, webp, avif, gif, mp4]
+    rename: safe
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: recettes
+    label: Recettes
+    type: collection
+    path: src/content/recettes
+    filename: '/{fields.identifiant}/index.md'
+    create:
+      label: Nouvelle recette
+    operations:
+      rename: false
+      delete: false
+    view:
+      layout: tree
+      node: index.md
+      primary: titre
+      fields: [titre, categorie, brouillon]
+    fields:
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+      - name: identifiant
+        label: Adresse de la recette
+        type: string
+        required: true
+        description: >-
+          Choisissez un nom unique en minuscules sans accents, séparé par des
+          tirets, par exemple tarte-aux-pommes. Ne le modifiez pas après création.
+        pattern:
+          regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+          message: Utilisez des minuscules non accentuées, des chiffres et des tirets simples.
+      - name: description
+        label: Description
+        type: text
+        required: true
+      - name: categorie
+        label: Catégorie
+        type: select
+        required: true
+        options:
+          values:
+            - value: entree
+              label: Entrée
+            - value: plat
+              label: Plat
+            - value: dessert
+              label: Dessert
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: preparation
+        label: Préparation (minutes)
+        type: number
+        required: true
+        description: Nombre entier, zéro accepté.
+        options:
+          min: 0
+      - name: cuisson
+        label: Cuisson (minutes)
+        type: number
+        required: true
+        description: Nombre entier, zéro accepté.
+        options:
+          min: 0
+      - name: portions
+        label: Portions
+        type: number
+        required: true
+        description: Nombre entier supérieur à zéro.
+        options:
+          min: 1
+      - name: valeursApproximatives
+        label: Temps et portions approximatifs
+        type: boolean
+      - name: anecdote
+        label: Anecdote
+        type: text
+      - name: couverture
+        label: Fichier de couverture
+        type: string
+        description: >-
+          Après avoir téléversé l’image dans le dossier de cette recette,
+          indiquez son nom précédé de ./, par exemple ./photo.jpg.
+      - name: couvertureAlt
+        label: Description de l’image de couverture
+        type: string
+        description: Obligatoire si une couverture est renseignée.
+      - name: video
+        label: Fichier vidéo MP4
+        type: string
+        description: >-
+          Après téléversement dans le dossier de la recette, indiquez par
+          exemple ./gestes.mp4.
+        pattern:
+          regex: '^(?:\./)?[a-zA-Z0-9][a-zA-Z0-9._-]*\.mp4$'
+          message: Indiquez le nom d’un fichier MP4 dans le dossier de la recette.
+      - name: youtube
+        label: Identifiant YouTube
+        type: string
+        description: Identifiant de 11 caractères, sans l’adresse complète.
+        pattern:
+          regex: '^[A-Za-z0-9_-]{11}$'
+          message: Indiquez un identifiant YouTube de 11 caractères.
+      - name: brouillon
+        label: Brouillon
+        type: boolean
+        default: true
+        description: >-
+          Laissez activé pour une nouvelle recette. Ne dupliquez pas une
+          recette : son état de publication serait repris. Désactivez
+          seulement après relecture pour publier.
+      - name: body
+        label: Ingrédients et étapes
+        type: rich-text
+        required: true
+        default: |
+          ## Ingrédients
+
+          - À compléter
+
+          ## Étapes
+
+          1. À compléter
+        options:
+          media: false

@@ -1,5 +1,6 @@
 ---
 titre: "Titre à renseigner"
+identifiant: "NOM-DU-DOSSIER"
 description: "Description à renseigner"
 categorie: plat
 date: "AAAA-MM-JJ"

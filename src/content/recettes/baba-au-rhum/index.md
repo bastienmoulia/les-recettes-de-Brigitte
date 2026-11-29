@@ -1,5 +1,6 @@
 ---
 titre: "Baba au rhum"
+identifiant: "baba-au-rhum"
 description: "Un baba au rhum arrosé de sirop."
 categorie: dessert
 date: "2026-11-29"

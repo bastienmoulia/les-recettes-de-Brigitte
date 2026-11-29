@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "check": "astro check",
+    "check": "node --test scripts/nouvelle-recette.test.mjs && astro check",
     "build": "astro build",
     "preview": "astro preview",
     "nouvelle-recette": "node scripts/nouvelle-recette.mjs"
