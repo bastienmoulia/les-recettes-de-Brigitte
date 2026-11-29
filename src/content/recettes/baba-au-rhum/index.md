@@ -1,16 +1,15 @@
 ---
-titre: "Baba au rhum"
-identifiant: "baba-au-rhum"
-description: "Un baba au rhum arrosé de sirop."
+titre: Baba au rhum 2
+identifiant: baba-au-rhum
+description: Un baba au rhum arrosé de sirop.
 categorie: dessert
-date: "2026-11-29"
+date: 2026-11-29
 preparation: 15
 cuisson: 25
 portions: 6
 valeursApproximatives: true
 brouillon: false
 ---
-
 ## Ingrédients
 
 Pour le baba :
@@ -35,3 +34,4 @@ Pour le sirop :
 3. Mettre dans un moule et cuire environ 25 minutes, four 6.
 4. Démouler aussitôt.
 5. Faire le sirop et arroser le baba tant qu’il est chaud, jusqu’à absorption.
+
