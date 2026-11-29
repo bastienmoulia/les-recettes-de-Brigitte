@@ -77,7 +77,7 @@ Laissez **Brouillon** activé jusqu’à relecture, puis désactivez-le pour pub
 
 Les ateliers sont enregistrés dans `src/content/ateliers/*.md` : `nom`, `date` (chaîne entre guillemets au format `"AAAA-MM-JJTHH:mm"`, sans fuseau), `urlInscription` et `brouillon` dans le frontmatter, description dans le corps Markdown. Un atelier sans champ `brouillon` reste en brouillon.
 
-La page `/ateliers/` affiche les ateliers publiés les uns sous les autres, du plus récent au plus ancien, avec leur sondage sous la description ; aucune sous-page n’est créée. Un atelier reste visible jusqu’à la fin de sa journée à Paris. La compilation exclut les dates passées ; le navigateur les retire aussi à l’ouverture et à minuit (à une minute près) si la page reste ouverte, même entre deux déploiements. Sans JavaScript, la liste est actualisée au prochain déploiement quotidien. En l’absence d’atelier à venir, la page indique « Aucune prochaine date annoncée ».
+La page `/ateliers/` affiche les ateliers publiés les uns sous les autres, du plus récent au plus ancien, avec leur sondage sous la description ; aucune sous-page n’est créée. Un atelier reste visible jusqu’à la fin de sa journée à Paris. La compilation exclut les dates passées ; le navigateur les retire aussi à l’ouverture et à minuit (à une minute près) si la page reste ouverte, même entre deux déploiements. Sans JavaScript, la liste est actualisée au prochain déploiement quotidien. En l’absence d’atelier à venir, la page indique « Aucune date d’atelier n’est annoncée pour le moment ».
 
 ## Publier sur GitHub Pages
 

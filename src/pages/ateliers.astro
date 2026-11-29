@@ -12,13 +12,17 @@ const ateliers = await Promise.all(ateliersAVenir(await getCollection('ateliers'
 ---
 
 <Site titre="Ateliers cuisine" {description}>
-  <p class="sur-titre">En cuisine, ensemble</p>
-  <h1>Ateliers cuisine</h1>
-  <p class="intro">{description}</p>
-  <Image class="atelier-illustration" src={illustrationAtelier}
-    alt="Illustration en gouache de cinq personnes préparant des tartes aux fruits autour d’une table." />
+  <header class="presentation-atelier">
+    <div>
+      <p class="sur-titre">En cuisine, ensemble</p>
+      <h1>Ateliers cuisine</h1>
+      <p class="intro">{description}</p>
+    </div>
+    <Image class="atelier-illustration" src={illustrationAtelier}
+      alt="Illustration en gouache de cinq personnes préparant des tartes aux fruits autour d’une table." />
+  </header>
   <div id="liste-ateliers">
-    <p id="aucun-atelier" hidden={ateliers.length > 0}>Aucune prochaine date annoncée.</p>
+    <p id="aucun-atelier" hidden={ateliers.length > 0}>Aucune date d’atelier n’est annoncée pour le moment.</p>
     {ateliers.map(({ atelier: { id, data }, Content }) => <article class="atelier"
       data-date-atelier={data.date.slice(0, 10)} aria-labelledby={`atelier-${id}`}>
       <h2 id={`atelier-${id}`}>{data.nom}</h2>
@@ -55,7 +59,12 @@ const ateliers = await Promise.all(ateliersAVenir(await getCollection('ateliers'
 
 <style>
   .atelier-illustration { width: 100%; height: auto; margin-block: 1.5rem 2rem; border-radius: .75rem; }
+  #aucun-atelier { margin: 0; padding: 1.25rem 1.5rem; border: 1px solid var(--filet); border-radius: .75rem; background: var(--doux); color: var(--texte); font-size: 1.18rem; font-weight: 600; }
   .atelier + .atelier { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--filet); }
   .atelier h2, .prose { overflow-wrap: anywhere; }
   iframe { display: block; width: 100%; min-height: 36rem; border: 1px solid var(--filet); border-radius: .5rem; background: var(--papier); }
+  @media (min-width: 48rem) {
+    .presentation-atelier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 38%); align-items: center; gap: clamp(1.5rem, 4vw, 3rem); margin-bottom: 2rem; }
+    .atelier-illustration { max-width: 24rem; margin: 0; justify-self: end; }
+  }
 </style>
