@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import { categories, type Recette } from '../lib/recettes';
+import { chemin } from '../lib/urls';
+
+const { recettes } = Astro.props as { recettes: Recette[] };
+---
+
+{recettes.length ? (
+  <ul class="cartes" role="list">
+    {recettes.map(({ id, data }) => (
+      <li class="carte">
+        {data.couverture && <Image src={data.couverture} alt={data.couvertureAlt ?? ''} width={480} />}
+        <div>
+          <p class="sur-titre">{categories[data.categorie]}</p>
+          <h3><a href={chemin(`recettes/${id}`)}>{data.titre}</a></h3>
+          <p>{data.description}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+) : <p>Aucune recette publiée pour le moment.</p>}
+
+<style>
+  .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; list-style: none; padding: 0; }
+  .carte { overflow: hidden; border: 1px solid var(--filet); border-radius: .75rem; background: var(--papier); border-top: .3rem solid var(--accent); }
+  .carte img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .carte > div { padding: 1.25rem; }
+  .carte p { margin: 0; }
+  .carte h3 { margin: .45rem 0 .75rem; font-size: 1.5rem; }
+</style>

@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import VideoYouTube from '../../components/VideoYouTube.astro';
+import Site from '../../layouts/Site.astro';
+import { dateLongue } from '../../lib/dates';
+import { categories, recettesPubliees, videoLocale } from '../../lib/recettes';
+import { chemin } from '../../lib/urls';
+import '../../styles/impression.css';
+
+export async function getStaticPaths() {
+  return (await recettesPubliees()).map((recette) => ({ params: { slug: recette.id }, props: { recette } }));
+}
+
+const { recette } = Astro.props;
+const { data } = recette;
+const { Content } = await render(recette);
+const video = await videoLocale(recette);
+const iso = data.date.toISOString().slice(0, 10);
+---
+
+<Site titre={data.titre} description={data.description}>
+  <article class="prose">
+    <header>
+      <p class="sur-titre"><a href={chemin(`recettes/categorie/${data.categorie}`)}>{categories[data.categorie]}</a></p>
+      <h1>{data.titre}</h1>
+      <p class="intro">{data.description}</p>
+      <p><time datetime={iso}>{dateLongue(iso)}</time></p>
+    </header>
+    {data.couverture && <Image src={data.couverture} alt={data.couvertureAlt ?? ''} width={900} />}
+    <dl class="details">
+      <div><dt>Préparation</dt><dd>{data.preparation} min</dd></div>
+      <div><dt>Cuisson</dt><dd>{data.cuisson} min</dd></div>
+      <div><dt>Portions</dt><dd>{data.portions}</dd></div>
+    </dl>
+    <p><strong>Allergènes :</strong> {data.allergenes.length ? data.allergenes.join(', ') : 'aucun allergène déclaré.'}</p>
+    <Content />
+    {data.anecdote && <aside aria-labelledby="anecdote"><h2 id="anecdote">L’anecdote</h2><p>{data.anecdote}</p></aside>}
+    {(video || data.youtube) && <section class="medias" aria-labelledby="videos">
+      <h2 id="videos">En vidéo</h2>
+      {video && <video controls preload="none" aria-label={`Vidéo : ${data.titre}`}>
+        <source src={video} type="video/mp4" />
+        <a href={video}>Ouvrir la vidéo MP4</a>
+      </video>}
+      {data.youtube && <VideoYouTube identifiant={data.youtube} titre={data.titre} />}
+    </section>}
+  </article>
+</Site>
+
+<style>
+  .details { display: flex; flex-wrap: wrap; gap: .75rem 2rem; background: var(--doux); border-radius: .5rem; padding: 1rem; }
+  .details dt { font-weight: bold; }
+  .details dd { margin: 0; }
+  .medias video { margin-bottom: 1rem; }
+</style>

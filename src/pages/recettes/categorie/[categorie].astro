@@ -1,0 +1,13 @@
+---
+import IndexRecettes from '../../../components/IndexRecettes.astro';
+import { categories, type Recette } from '../../../lib/recettes';
+
+export function getStaticPaths() {
+  return (Object.keys(categories) as Recette['data']['categorie'][]).map((categorie) =>
+    ({ params: { categorie }, props: { categorie } }));
+}
+
+const { categorie } = Astro.props;
+---
+
+<IndexRecettes {categorie} />
