@@ -30,8 +30,6 @@ const recettes = defineCollection({
     allergenes: z.array(texte).optional(),
     couverture: image().optional(),
     couvertureAlt: texte.optional(),
-    video: z.string().regex(/^(?:\.\/)?[a-zA-Z0-9][a-zA-Z0-9._-]*\.mp4$/, 'Indiquez un fichier MP4 dans le dossier de la recette.').optional(),
-    youtube: z.string().regex(/^[A-Za-z0-9_-]{11}$/, 'Indiquez l’identifiant YouTube (11 caractères).').optional(),
     anecdote: texte.optional(),
     brouillon: z.boolean().default(false),
   }).refine(({ couverture, couvertureAlt }) => !couverture || !!couvertureAlt, {

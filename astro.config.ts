@@ -15,11 +15,9 @@ function exclureMediasDesBrouillons(): AstroIntegration {
           generateBundle(_options, bundle) {
             for (const asset of Object.values(bundle)) {
               if (asset.type !== 'asset') continue;
-              const videoRecette = asset.originalFileNames.some((origine) =>
-                /(?:^|\/)src\/content\/recettes\/[^/]+\/[^/]+\.mp4$/.test(origine));
               const imageAstro = !asset.originalFileNames.length &&
                 /\.(?:avif|gif|jpe?g|png|svg|tiff?|webp|apng)$/i.test(asset.fileName);
-              if (videoRecette || imageAstro) medias.add(asset.fileName);
+              if (imageAstro) medias.add(asset.fileName);
             }
           },
         }] } });
