@@ -1,44 +1,61 @@
 ---
 import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
 import illustrationAtelier from '../assets/atelier-patisserie-gouache.png';
-import { datesAteliers, urlInscription } from '../data/ateliers';
+import { ateliersAVenir } from '../data/ateliers';
 import Site from '../layouts/Site.astro';
-import { dateLongue } from '../lib/dates';
+import { dateHeureLongue } from '../lib/dates';
 
 const description = 'Des ateliers pour préparer des recettes ensemble et échanger des gestes et des astuces de cuisine.';
-const aujourdHui = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-const dates = datesAteliers.filter(({ date }) => date >= aujourdHui)
-  .sort((a, b) => a.date.localeCompare(b.date));
-const formulaire = urlInscription.trim() ? new URL(urlInscription) : undefined;
-if (formulaire && formulaire.protocol !== 'https:') {
-  throw new Error('Ateliers : le formulaire d’inscription doit utiliser une URL HTTPS.');
-}
+const ateliers = await Promise.all(ateliersAVenir(await getCollection('ateliers'))
+  .map(async (atelier) => ({ atelier, ...await render(atelier) })));
 ---
 
 <Site titre="Ateliers cuisine" {description}>
   <p class="sur-titre">En cuisine, ensemble</p>
   <h1>Ateliers cuisine</h1>
   <p class="intro">{description}</p>
-  <section aria-labelledby="dates">
-    <h2 id="dates">Prochaines dates</h2>
-    {dates.length ? <ul>
-      {dates.map(({ date, intitule }) => <li><time datetime={date}>{dateLongue(date)}</time>{intitule ? ` — ${intitule}` : ''}</li>)}
-    </ul> : <p>Aucune prochaine date annoncée.</p>}
-  </section>
   <Image class="atelier-illustration" src={illustrationAtelier}
     alt="Illustration en gouache de cinq personnes préparant des tartes aux fruits autour d’une table." />
-  <section aria-labelledby="inscription">
-    <h2 id="inscription">Inscriptions</h2>
-    {formulaire ? <>
-      <p>Le formulaire est hébergé par un service externe.</p>
-      <p><a href={formulaire.href}>Ouvrir directement le formulaire d’inscription</a></p>
-      <iframe src={formulaire.href} title="Formulaire d’inscription aux ateliers" loading="lazy"
-        referrerpolicy="no-referrer" sandbox="allow-forms allow-scripts allow-same-origin"></iframe>
-    </> : <p>Inscriptions bientôt ouvertes</p>}
-  </section>
+  <div id="liste-ateliers">
+    <p id="aucun-atelier" hidden={ateliers.length > 0}>Aucune prochaine date annoncée.</p>
+    {ateliers.map(({ atelier: { id, data }, Content }) => <article class="atelier"
+      data-date-atelier={data.date.slice(0, 10)} aria-labelledby={`atelier-${id}`}>
+      <h2 id={`atelier-${id}`}>{data.nom}</h2>
+      <p><time datetime={data.date}>{dateHeureLongue(data.date)}</time> (heure de Paris)</p>
+      <div class="prose"><Content /></div>
+      <section aria-labelledby={`inscription-${id}`}>
+        <h3 id={`inscription-${id}`}>Inscription</h3>
+        <p>Le sondage est hébergé par un service externe.</p>
+        <p><a href={data.urlInscription}>Ouvrir directement le sondage d’inscription</a></p>
+        <iframe src={data.urlInscription} title={`Inscription — ${data.nom}`} loading="lazy"
+          referrerpolicy="no-referrer" sandbox="allow-forms allow-scripts allow-same-origin"></iframe>
+      </section>
+    </article>)}
+  </div>
 </Site>
+
+<script>
+  import { jourParis } from '../data/ateliers';
+
+  function masquerAteliersPasses() {
+    const aujourdHui = jourParis();
+    document.querySelectorAll<HTMLElement>('[data-date-atelier]').forEach((atelier) => {
+      if (atelier.dataset.dateAtelier! < aujourdHui) atelier.remove();
+    });
+    const message = document.getElementById('aucun-atelier');
+    if (message) message.hidden = document.querySelector('[data-date-atelier]') !== null;
+  }
+
+  masquerAteliersPasses();
+  window.addEventListener('pageshow', masquerAteliersPasses);
+  document.addEventListener('visibilitychange', masquerAteliersPasses);
+  window.setInterval(masquerAteliersPasses, 60_000);
+</script>
 
 <style>
   .atelier-illustration { width: 100%; height: auto; margin-block: 1.5rem 2rem; border-radius: .75rem; }
+  .atelier + .atelier { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--filet); }
+  .atelier h2, .prose { overflow-wrap: anywhere; }
   iframe { display: block; width: 100%; min-height: 36rem; border: 1px solid var(--filet); border-radius: .5rem; background: var(--papier); }
 </style>

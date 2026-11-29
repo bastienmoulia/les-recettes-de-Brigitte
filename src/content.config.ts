@@ -38,4 +38,16 @@ const recettes = defineCollection({
   }),
 });
 
-export const collections = { recettes };
+const ateliers = defineCollection({
+  loader: glob({ base: './src/content/ateliers', pattern: '*.md' }),
+  schema: z.object({
+    nom: texte,
+    date: z.iso.datetime({ local: true, precision: -1 }).refine((date) => !date.endsWith('Z'), {
+      message: 'Indiquez la date et l’heure de Paris au format AAAA-MM-JJTHH:mm, sans fuseau.',
+    }),
+    urlInscription: z.url({ protocol: /^https$/ }),
+    brouillon: z.boolean().default(true),
+  }),
+});
+
+export const collections = { recettes, ateliers };

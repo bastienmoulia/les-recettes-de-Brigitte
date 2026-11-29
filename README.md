@@ -23,7 +23,7 @@ pnpm preview
 
 ## Modifier les recettes sans Git : POC Pages CMS
 
-Pages CMS fournit un formulaire pour les recettes et enregistre chaque modification dans le dépôt. Le site reste statique et aucun compte Pages CMS n’est nécessaire pour le consulter.
+Pages CMS fournit des formulaires pour les recettes et les ateliers, et enregistre chaque modification dans le dépôt. Le site reste statique et aucun compte Pages CMS n’est nécessaire pour le consulter.
 
 ### Activer le POC
 
@@ -71,9 +71,13 @@ Une compilation échoue si un champ requis est absent ou invalide, ou si une ima
 
 ## Mettre à jour les ateliers
 
-Ouvrez `src/data/ateliers.ts`. Ajoutez les dates confirmées à `datesAteliers` sous la forme `{ date: 'AAAA-MM-JJ' }`, en remplaçant le gabarit par la date réelle. `intitule` est facultatif. Seules les dates à venir (jour même inclus, heure de Paris) sont affichées ; la liste est recalculée lors de la compilation.
+Dans Pages CMS, ouvrez **Ateliers → Nouvel atelier**. Renseignez le **Nom**, la **Date et heure** (heure locale de Paris, été comme hiver), la **Description** en Markdown et l’**URL du sondage d’inscription**. Cette URL HTTPS doit autoriser l’intégration en iframe ; copiez l’URL du `src` de l’iframe, pas le code HTML complet. Vérifiez le sondage intégré et son lien direct.
 
-Pour ouvrir les inscriptions, renseignez `urlInscription` avec l’URL HTTPS publique d’un formulaire qui autorise l’intégration en iframe. Vérifiez le formulaire dans la page et via le lien direct. Le service externe gère les inscriptions ; ne versionnez ni les réponses ni d’autres données personnelles. Si l’URL est vide, la page affiche « Inscriptions bientôt ouvertes ».
+Laissez **Brouillon** activé jusqu’à relecture, puis désactivez-le pour publier. N’utilisez pas **Duplicate** pour créer un atelier : l’état de publication serait repris. Comme pour les recettes, un enregistrement sur `main` déclenche le déploiement et les brouillons restent lisibles dans le dépôt public. Le service externe gère les inscriptions ; ne versionnez ni les réponses ni d’autres données personnelles.
+
+Les ateliers sont enregistrés dans `src/content/ateliers/*.md` : `nom`, `date` (chaîne entre guillemets au format `"AAAA-MM-JJTHH:mm"`, sans fuseau), `urlInscription` et `brouillon` dans le frontmatter, description dans le corps Markdown. Un atelier sans champ `brouillon` reste en brouillon.
+
+La page `/ateliers/` affiche les ateliers publiés les uns sous les autres, du plus récent au plus ancien, avec leur sondage sous la description ; aucune sous-page n’est créée. Un atelier reste visible jusqu’à la fin de sa journée à Paris. La compilation exclut les dates passées ; le navigateur les retire aussi à l’ouverture et à minuit (à une minute près) si la page reste ouverte, même entre deux déploiements. Sans JavaScript, la liste est actualisée au prochain déploiement quotidien. En l’absence d’atelier à venir, la page indique « Aucune prochaine date annoncée ».
 
 ## Publier sur GitHub Pages
 

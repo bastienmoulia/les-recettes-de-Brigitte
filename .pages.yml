@@ -11,6 +11,50 @@ settings:
     merge: true
 
 content:
+  - name: ateliers
+    label: Ateliers
+    type: collection
+    path: src/content/ateliers
+    filename: '{fields.date}-{primary}.md'
+    subfolders: false
+    create:
+      label: Nouvel atelier
+    view:
+      primary: nom
+      fields: [nom, date, brouillon]
+    fields:
+      - name: nom
+        label: Nom
+        type: string
+        required: true
+      - name: date
+        label: Date et heure
+        type: date
+        required: true
+        default: ""
+        description: Heure locale de Paris, été comme hiver.
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
+      - name: body
+        label: Description
+        type: rich-text
+        required: true
+        options:
+          media: false
+      - name: urlInscription
+        label: URL du sondage d’inscription
+        type: string
+        required: true
+        description: URL HTTPS publique autorisant l’intégration en iframe.
+        pattern:
+          regex: '^https://'
+          message: Utilisez une URL HTTPS.
+      - name: brouillon
+        label: Brouillon
+        type: boolean
+        default: true
+        description: Désactivez seulement après relecture pour publier l’atelier.
   - name: recettes
     label: Recettes
     type: collection
