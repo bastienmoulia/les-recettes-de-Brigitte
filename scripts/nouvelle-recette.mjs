@@ -10,7 +10,10 @@ const dossier = new URL(`../src/content/recettes/${slug}/`, import.meta.url);
 try {
   const modele = await readFile(new URL('../modeles/recette.md', import.meta.url), 'utf8');
   await mkdir(dossier);
-  await writeFile(new URL('index.md', dossier), modele.replace('AAAA-MM-JJ', new Date().toISOString().slice(0, 10)), { flag: 'wx' });
+  const contenu = modele
+    .replace('NOM-DU-DOSSIER', slug)
+    .replace('AAAA-MM-JJ', new Date().toISOString().slice(0, 10));
+  await writeFile(new URL('index.md', dossier), contenu, { flag: 'wx' });
   console.log(`Brouillon créé : src/content/recettes/${slug}/index.md`);
 } catch (erreur) {
   console.error(erreur.code === 'EEXIST' ? `Le dossier « ${slug} » existe déjà ; aucun fichier écrasé.` : erreur.message);
