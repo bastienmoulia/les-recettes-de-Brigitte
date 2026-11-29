@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light;
+  --fond: #fbf6ed;
+  --papier: #fffdfa;
+  --texte: #30261f;
+  --attenue: #625448;
+  --accent: #913d2b;
+  --filet: #d7c6b5;
+  --doux: #f0e2d1;
+  --vert: #414e33;
+  --serif: Georgia, "Times New Roman", serif;
+  font: 1.0625rem/1.6 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--texte); min-height: 100vh; display: flex; flex-direction: column; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+h1, h2, h3, .marque { font-family: var(--serif); line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.5rem); margin: 0; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+p { max-width: 65ch; }
+img, video { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+.cadre { width: min(100% - 2rem, 65rem); margin-inline: auto; }
+main { flex: 1; padding-block: clamp(2rem, 6vw, 4.5rem); }
+.skip { position: absolute; z-index: 1; inset: .5rem auto auto .5rem; padding: .5rem 1rem; background: var(--papier); }
+.skip:not(:focus) { clip-path: inset(50%); }
+.site-header { border-bottom: 1px solid var(--filet); background: var(--papier); }
+.site-footer { border-top: 1px solid var(--filet); }
+.barre { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; padding-block: 1rem; }
+.barre ul { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; list-style: none; padding: 0; margin: 0; }
+.barre a { color: inherit; }
+.marque { font-weight: bold; font-size: 1.25rem; text-decoration: none; }
+[aria-current] { font-weight: bold; }
+.sur-titre { color: var(--vert); font-size: .82rem; font-weight: bold; letter-spacing: .12em; text-transform: uppercase; }
+.intro { font-size: 1.18rem; color: var(--attenue); }
+.bouton { display: inline-block; border: 1px solid var(--accent); border-radius: .45rem; padding: .55rem 1rem; background: var(--accent); color: white; font: inherit; font-weight: bold; cursor: pointer; }
+.bouton:hover { background: #702d20; }
+.prose { max-width: 70ch; }
+.prose li + li { margin-top: .5rem; }

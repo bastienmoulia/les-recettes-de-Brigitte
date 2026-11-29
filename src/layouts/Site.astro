@@ -1,0 +1,55 @@
+---
+import { chemin } from '../lib/urls';
+import '../styles/site.css';
+
+interface Props {
+  titre: string;
+  description: string;
+}
+
+const { titre, description } = Astro.props;
+const nom = 'Les recettes de Brigitte';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const nav = [['', 'Accueil'], ['recettes', 'Recettes'], ['ateliers', 'Ateliers']] as const;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre === nom ? nom : `${titre} · ${nom}`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`${chemin()}favicon.svg`} />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <div class="cadre barre">
+        <a class="marque" href={chemin()}>{nom}</a>
+        <nav aria-label="Navigation principale">
+          <ul>
+            {nav.map(([page, label]) => {
+              const href = chemin(page);
+              return <li><a href={href} aria-current={Astro.url.pathname === href ? 'page' :
+                page && Astro.url.pathname.startsWith(href) ? 'location' : undefined}>{label}</a></li>;
+            })}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenu" class="cadre">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="cadre barre">
+        <span>{nom}</span>
+        <ul>
+          <li><a href={chemin('conditions-utilisation')}>Conditions d’utilisation</a></li>
+          <li><a href="https://github.com/bastienmoulia/les-recettes-de-Brigitte">Dépôt GitHub</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

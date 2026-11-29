@@ -1,0 +1,39 @@
+---
+import { datesAteliers, urlInscription } from '../data/ateliers';
+import Site from '../layouts/Site.astro';
+import { dateLongue } from '../lib/dates';
+
+const description = 'Des ateliers pour préparer des recettes ensemble et échanger des gestes et des astuces de cuisine.';
+const aujourdHui = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const dates = datesAteliers.filter(({ date }) => date >= aujourdHui)
+  .sort((a, b) => a.date.localeCompare(b.date));
+const formulaire = urlInscription.trim() ? new URL(urlInscription) : undefined;
+if (formulaire && formulaire.protocol !== 'https:') {
+  throw new Error('Ateliers : le formulaire d’inscription doit utiliser une URL HTTPS.');
+}
+---
+
+<Site titre="Ateliers cuisine" {description}>
+  <p class="sur-titre">En cuisine, ensemble</p>
+  <h1>Ateliers cuisine</h1>
+  <p class="intro">{description}</p>
+  <section aria-labelledby="dates">
+    <h2 id="dates">Prochaines dates</h2>
+    {dates.length ? <ul>
+      {dates.map(({ date, intitule }) => <li><time datetime={date}>{dateLongue(date)}</time>{intitule ? ` — ${intitule}` : ''}</li>)}
+    </ul> : <p>Aucune prochaine date annoncée.</p>}
+  </section>
+  <section aria-labelledby="inscription">
+    <h2 id="inscription">Inscriptions</h2>
+    {formulaire ? <>
+      <p>Le formulaire est hébergé par un service externe.</p>
+      <p><a href={formulaire.href}>Ouvrir directement le formulaire d’inscription</a></p>
+      <iframe src={formulaire.href} title="Formulaire d’inscription aux ateliers" loading="lazy"
+        referrerpolicy="no-referrer" sandbox="allow-forms allow-scripts allow-same-origin"></iframe>
+    </> : <p>Inscriptions bientôt ouvertes</p>}
+  </section>
+</Site>
+
+<style>
+  iframe { display: block; width: 100%; min-height: 36rem; border: 1px solid var(--filet); border-radius: .5rem; background: var(--papier); }
+</style>

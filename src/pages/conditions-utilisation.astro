@@ -1,0 +1,9 @@
+---
+import Site from '../layouts/Site.astro';
+import licence from '../../LICENSE?raw';
+---
+
+<Site titre="Conditions d’utilisation" description="Conditions de partage des recettes et des médias du site.">
+  <h1>Conditions d’utilisation</h1>
+  <p>{licence.trim()}</p>
+</Site>
