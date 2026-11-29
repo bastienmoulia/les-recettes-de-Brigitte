@@ -3,7 +3,7 @@ media:
     label: Médias des recettes
     input: src/content/recettes
     output: .
-    extensions: [jpg, jpeg, png, webp, avif, gif, mp4]
+    extensions: [jpg, jpeg, png, webp, avif, gif]
     rename: safe
 
 settings:
@@ -100,22 +100,6 @@ content:
         label: Description de l’image de couverture
         type: string
         description: Obligatoire si une couverture est renseignée.
-      - name: video
-        label: Fichier vidéo MP4
-        type: string
-        description: >-
-          Après téléversement dans le dossier de la recette, indiquez par
-          exemple ./gestes.mp4.
-        pattern:
-          regex: '^(?:\./)?[a-zA-Z0-9][a-zA-Z0-9._-]*\.mp4$'
-          message: Indiquez le nom d’un fichier MP4 dans le dossier de la recette.
-      - name: youtube
-        label: Identifiant YouTube
-        type: string
-        description: Identifiant de 11 caractères, sans l’adresse complète.
-        pattern:
-          regex: '^[A-Za-z0-9_-]{11}$'
-          message: Indiquez un identifiant YouTube de 11 caractères.
       - name: brouillon
         label: Brouillon
         type: boolean

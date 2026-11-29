@@ -42,10 +42,10 @@ Pages CMS fournit un formulaire pour les recettes et enregistre chaque modificat
 
 Les allergènes ne sont pas modifiables dans ce POC : leur absence signifie « non renseignés », ce qui est différent d’une liste vide. Le mode fusion conserve leur valeur et les autres champs non exposés lors de la modification d’une recette existante ; pour les renseigner ou les corriger, demandez à une personne responsable de modifier le fichier. Ne déduisez pas les allergènes.
 
-### Ajouter une image ou une vidéo avec Pages CMS
+### Ajouter une image avec Pages CMS
 
-1. Pour une nouvelle recette, enregistrez-la d’abord en brouillon. Dans **Médias des recettes**, ouvrez le dossier correspondant à son adresse, puis téléversez l’image ou la vidéo MP4. Relevez le nom effectivement affiché : Pages CMS peut simplifier le nom du fichier.
-2. Rouvrez la recette et indiquez par exemple `./photo.jpg` dans **Fichier de couverture**, avec une description dans **Description de l’image de couverture**. Pour une vidéo, indiquez par exemple `./gestes.mp4` dans **Fichier vidéo MP4**. Enregistrez les deux champs de couverture ensemble.
+1. Pour une nouvelle recette, enregistrez-la d’abord en brouillon. Dans **Médias des recettes**, ouvrez le dossier correspondant à son adresse, puis téléversez l’image. Relevez le nom effectivement affiché : Pages CMS peut simplifier le nom du fichier.
+2. Rouvrez la recette et indiquez par exemple `./photo.jpg` dans **Fichier de couverture**, avec une description dans **Description de l’image de couverture**. Enregistrez les deux champs ensemble.
 
 La sélection automatique d’une couverture et l’insertion visuelle d’images dans le texte ne sont pas disponibles dans ce POC : la médiathèque ne choisit pas automatiquement le dossier de la recette. Pour une image dans le texte, utilisez le mode **Source** et la syntaxe `![Description utile](./photo.jpg)`. Ne déplacez, ne renommez et ne supprimez pas les dossiers ou médias existants depuis la médiathèque : cela peut casser des recettes.
 
@@ -60,16 +60,14 @@ Pages CMS ne vérifie pas toutes les règles du site : notamment les nombres ent
 
 Pour une correction, ouvrez le `index.md` existant. Ne changez ni les quantités ni les allergènes sans demande.
 
-### Ajouter des images et des vidéos
+### Ajouter des images
 
-Placez les fichiers à côté de `index.md`, avec des noms simples (`photo.jpg`, `gestes.mp4`).
+Placez les fichiers à côté de `index.md`, avec des noms simples (`photo.jpg`).
 
 - **Couverture** : ajoutez `couverture: ./photo.jpg` et `couvertureAlt: "Description de la photo"` au frontmatter.
 - **Image dans le texte** : utilisez `![Description utile de l’image](./photo.jpg)`. Astro optimise les images référencées ainsi et la couverture.
-- **Vidéo locale** : ajoutez `video: ./gestes.mp4` au frontmatter. Si la vidéo transmet des informations utiles, fournissez aussi les étapes correspondantes dans le texte.
-- **YouTube** : ajoutez `youtube: "IDENTIFIANT"` avec l’identifiant de 11 caractères (pas l’URL). Le lecteur externe ne se charge qu’après un clic ; aucun traceur ni cookie n’est ajouté par le site lui-même.
 
-Une compilation échoue si un champ requis est absent ou invalide, ou si une image ou vidéo référencée est introuvable.
+Une compilation échoue si un champ requis est absent ou invalide, ou si une image référencée est introuvable.
 
 ## Mettre à jour les ateliers
 
@@ -83,6 +81,6 @@ Pour ouvrir les inscriptions, renseignez `urlInscription` avec l’URL HTTPS pub
 2. Intégrez les changements à `main`. Le workflow GitHub Pages installe les dépendances avec pnpm, vérifie les types, compile `dist/` et le publie. Il peut aussi être lancé manuellement depuis **Actions** sur `main` et est planifié pour actualiser les prochaines dates.
 3. Ouvrez <https://bastienmoulia.github.io/les-recettes-de-Brigitte/>. En cas de changement de dépôt ou de domaine, ajustez `site` et `base` dans `astro.config.ts`, puis testez les liens et médias avec `pnpm preview`.
 
-Respectez les limites de **100 Mo par fichier** dans le dépôt et de **1 Go pour le site publié**. Compressez les médias, en particulier les MP4, et vérifiez la taille de `dist/` avant la publication.
+Respectez les limites de **100 Mo par fichier** dans le dépôt et de **1 Go pour le site publié**. Compressez les images et vérifiez la taille de `dist/` avant la publication.
 
 Avant la mise en ligne, remplacez `[auteur]` dans `LICENSE` par le nom autorisé du titulaire des droits.

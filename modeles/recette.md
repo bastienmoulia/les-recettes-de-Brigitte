@@ -11,8 +11,6 @@ allergenes: []
 brouillon: true
 # couverture: ./photo.jpg
 # couvertureAlt: "Description de la photo"
-# video: ./video.mp4
-# youtube: "IDENTIFIANT"
 # anecdote: "Texte facultatif"
 ---
 

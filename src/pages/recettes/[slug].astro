@@ -1,10 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
-import VideoYouTube from '../../components/VideoYouTube.astro';
 import Site from '../../layouts/Site.astro';
 import { dateLongue } from '../../lib/dates';
-import { categories, recettesPubliees, videoLocale } from '../../lib/recettes';
+import { categories, recettesPubliees } from '../../lib/recettes';
 import { chemin } from '../../lib/urls';
 import '../../styles/impression.css';
 
@@ -15,7 +14,6 @@ export async function getStaticPaths() {
 const { recette } = Astro.props;
 const { data } = recette;
 const { Content } = await render(recette);
-const video = await videoLocale(recette);
 const iso = data.date.toISOString().slice(0, 10);
 ---
 
@@ -36,14 +34,6 @@ const iso = data.date.toISOString().slice(0, 10);
     <p><strong>Allergènes :</strong> {data.allergenes === undefined ? 'non renseignés ; à vérifier avant dégustation.' : data.allergenes.length ? data.allergenes.join(', ') : 'aucun allergène déclaré.'}</p>
     <Content />
     {data.anecdote && <aside aria-labelledby="anecdote"><h2 id="anecdote">L’anecdote</h2><p>{data.anecdote}</p></aside>}
-    {(video || data.youtube) && <section class="medias" aria-labelledby="videos">
-      <h2 id="videos">En vidéo</h2>
-      {video && <video controls preload="none" aria-label={`Vidéo : ${data.titre}`}>
-        <source src={video} type="video/mp4" />
-        <a href={video}>Ouvrir la vidéo MP4</a>
-      </video>}
-      {data.youtube && <VideoYouTube identifiant={data.youtube} titre={data.titre} />}
-    </section>}
   </article>
 </Site>
 
@@ -51,5 +41,4 @@ const iso = data.date.toISOString().slice(0, 10);
   .details { display: flex; flex-wrap: wrap; gap: .75rem 2rem; background: var(--doux); border-radius: .5rem; padding: 1rem; }
   .details dt { font-weight: bold; }
   .details dd { margin: 0; }
-  .medias video { margin-bottom: 1rem; }
 </style>
