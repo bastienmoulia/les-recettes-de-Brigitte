@@ -3,7 +3,7 @@
   html body { display: block; background: white; color: black; font-size: 11pt; }
   .site-header, .site-footer, .skip, .medias, article img { display: none; }
   main.cadre { width: auto; padding: 0; }
-  article.prose { max-width: none; }
+  article .prose, article .entete, article .details { max-width: none; }
   article h1 { font-size: 23pt; }
   article h2 { font-size: 16pt; break-after: avoid; }
   article li { break-inside: avoid; }
