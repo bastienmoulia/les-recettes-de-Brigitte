@@ -29,11 +29,11 @@ const iso = data.date.toISOString().slice(0, 10);
     </header>
     {data.couverture && <Image src={data.couverture} alt={data.couvertureAlt ?? ''} width={900} />}
     <dl class="details">
-      <div><dt>Préparation</dt><dd>{data.preparation} min</dd></div>
-      <div><dt>Cuisson</dt><dd>{data.cuisson} min</dd></div>
-      <div><dt>Portions</dt><dd>{data.portions}</dd></div>
+      <div><dt>Préparation</dt><dd>{data.valeursApproximatives && 'Environ '}{data.preparation} min</dd></div>
+      <div><dt>Cuisson</dt><dd>{data.valeursApproximatives && 'Environ '}{data.cuisson} min</dd></div>
+      <div><dt>Portions</dt><dd>{data.valeursApproximatives && 'Environ '}{data.portions}</dd></div>
     </dl>
-    <p><strong>Allergènes :</strong> {data.allergenes.length ? data.allergenes.join(', ') : 'aucun allergène déclaré.'}</p>
+    <p><strong>Allergènes :</strong> {data.allergenes === undefined ? 'non renseignés ; à vérifier avant dégustation.' : data.allergenes.length ? data.allergenes.join(', ') : 'aucun allergène déclaré.'}</p>
     <Content />
     {data.anecdote && <aside aria-labelledby="anecdote"><h2 id="anecdote">L’anecdote</h2><p>{data.anecdote}</p></aside>}
     {(video || data.youtube) && <section class="medias" aria-labelledby="videos">

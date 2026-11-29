@@ -1,6 +1,6 @@
 # Les recettes de Brigitte
 
-Site statique en français pour partager des recettes familiales et annoncer des ateliers cuisine. Les deux recettes fournies sont fictives et servent d’exemples.
+Site statique en français pour partager des recettes familiales et annoncer des ateliers cuisine.
 
 ## Lancer le site
 
@@ -22,7 +22,7 @@ pnpm preview
 ## Ajouter ou modifier une recette
 
 1. Lancez `pnpm nouvelle-recette mon-plat`. La commande copie `modeles/recette.md` dans `src/content/recettes/mon-plat/index.md`, en brouillon, sans écraser un dossier existant. Le nom du dossier détermine l’URL (`/recettes/mon-plat/`, sous le préfixe du site). Utilisez des minuscules non accentuées, des chiffres et des tirets. Renommer ce dossier change l’URL.
-2. Modifiez le frontmatter (entre `---`) : `titre`, `description`, `categorie` (`entree`, `plat` ou `dessert`), `date` (`"AAAA-MM-JJ"`), `preparation` et `cuisson` (minutes entières, zéro accepté), `portions` (entier positif) et `allergenes` (liste, `[]` si aucun allergène déclaré). `anecdote` est facultatif.
+2. Modifiez le frontmatter (entre `---`) : `titre`, `description`, `categorie` (`entree`, `plat` ou `dessert`), `date` (`"AAAA-MM-JJ"`), `preparation` et `cuisson` (minutes entières, zéro accepté) et `portions` (entier positif). Ajoutez `valeursApproximatives: true` si ces trois valeurs sont approximatives. Renseignez `allergenes` avec une liste, ou `[]` si aucun allergène n’est déclaré ; omettez le champ si l’information n’est pas connue. `anecdote` est facultatif.
 3. Rédigez les ingrédients et les étapes dans le Markdown, sous `## Ingrédients` et `## Étapes`.
 4. Une fois la recette relue, remplacez `brouillon: true` par `brouillon: false`. Par défaut, une recette sans ce champ est publiée. Un brouillon n’apparaît pas sur le site, mais un fichier versionné reste visible aux personnes ayant accès au dépôt.
 
