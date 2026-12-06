@@ -8,7 +8,7 @@ preparation: 0
 cuisson: 20
 portions: 4
 valeursApproximatives: true
-brouillon: true
+brouillon: false
 ---
 
 ## Ingrédients
