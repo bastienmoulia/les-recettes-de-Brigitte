@@ -4,6 +4,8 @@ Site statique en français pour partager des recettes familiales et annoncer des
 
 Le thème clair ou sombre suit automatiquement les préférences de l’appareil. L’impression des recettes reste en clair.
 
+Sur la page des recettes, la recherche porte sur le titre et la description, et peut être combinée à une catégorie. Les filtres sont partageables dans l’URL, par exemple `/recettes/?categorie=dessert&q=baba`, sous le préfixe du site. Ils nécessitent JavaScript ; sans lui, toutes les recettes publiées restent visibles.
+
 ## Lancer le site
 
 Utilisez Node.js 22.23.4 ou ultérieur et la version de pnpm indiquée par `packageManager` dans `package.json`. Si pnpm n’est pas encore accessible et que Corepack est disponible, lancez `corepack enable`.

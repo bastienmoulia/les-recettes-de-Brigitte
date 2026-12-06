@@ -3,13 +3,14 @@ import { Image } from 'astro:assets';
 import { categories, type Recette } from '../lib/recettes';
 import { chemin } from '../lib/urls';
 
-const { recettes } = Astro.props as { recettes: Recette[] };
+const { recettes, filtrable = false } = Astro.props as { recettes: Recette[]; filtrable?: boolean };
 ---
 
 {recettes.length ? (
   <ul class="cartes" role="list">
     {recettes.map(({ id, data }) => (
-      <li class="carte">
+      <li class="carte" data-categorie={filtrable ? data.categorie : undefined}
+        data-recherche={filtrable ? `${data.titre} ${data.description}` : undefined}>
         {data.couverture && <Image src={data.couverture} alt={data.couvertureAlt ?? ''} width={480} />}
         <div>
           <p class="sur-titre">{categories[data.categorie]}</p>
