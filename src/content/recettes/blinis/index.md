@@ -8,9 +8,8 @@ preparation: 180
 cuisson: 0
 portions: 24
 valeursApproximatives: true
-brouillon: true
+brouillon: false
 ---
-
 ## Ingrédients
 
 - 200 g de farine de froment
@@ -18,7 +17,7 @@ brouillon: true
 - 15 g de levure fraîche
 - 1 cuillère à café de sel fin
 - 3 œufs
-- 1/4 l de lait
+- 1/4 de litre de lait
 - 1 petit pot de crème fraîche
 - 1 yaourt velouté
 
