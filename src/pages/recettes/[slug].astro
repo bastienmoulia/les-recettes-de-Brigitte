@@ -32,7 +32,7 @@ const lienEdition = `https://app.pagescms.org/bastienmoulia/les-recettes-de-brig
     {data.couverture && <Image class="couverture" src={data.couverture} alt={data.couvertureAlt ?? ''} width={900} />}
     <dl class="details">
       <div><dt>Préparation</dt><dd>{data.valeursApproximatives && 'Environ '}{data.preparation} min</dd></div>
-      <div><dt>Cuisson</dt><dd>{data.valeursApproximatives && 'Environ '}{data.cuisson} min</dd></div>
+      {data.cuisson > 0 && <div><dt>Cuisson</dt><dd>{data.valeursApproximatives && 'Environ '}{data.cuisson} min</dd></div>}
       <div><dt>Portions</dt><dd>{data.valeursApproximatives && 'Environ '}{data.portions}</dd></div>
       <div class="allergenes"><dt>Allergènes</dt><dd>{data.allergenes === undefined ? 'Non renseignés ; à vérifier avant dégustation.' : data.allergenes.length ? data.allergenes.join(', ') : 'Aucun allergène déclaré.'}</dd></div>
     </dl>
