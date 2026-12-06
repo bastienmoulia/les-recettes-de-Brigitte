@@ -1,36 +1,105 @@
 ---
 import CartesRecettes from './CartesRecettes.astro';
 import Site from '../layouts/Site.astro';
-import { categories, recettesPubliees, type Recette } from '../lib/recettes';
-import { chemin } from '../lib/urls';
+import { categories, recettesPubliees } from '../lib/recettes';
 
-const { categorie } = Astro.props as { categorie?: Recette['data']['categorie'] };
-const filtres = [undefined, 'entree', 'plat', 'dessert'] as const;
-const recettes = (await recettesPubliees()).filter(({ data }) => !categorie || data.categorie === categorie);
-const titre = categorie ? categories[categorie] : 'Toutes les recettes';
-const description = categorie ? `Les recettes de la catégorie ${titre.toLowerCase()}.` : 'Parcourez les recettes familiales par catégorie.';
+const filtres = ['', 'entree', 'plat', 'dessert'] as const;
+const recettes = await recettesPubliees();
+const titre = 'Toutes les recettes';
+const description = 'Parcourez les recettes familiales par catégorie.';
 ---
 
 <Site {titre} {description}>
   <p class="sur-titre">Le carnet de cuisine</p>
   <h1>{titre}</h1>
   <p class="intro">{description}</p>
-  <nav aria-label="Filtrer les recettes par catégorie">
-    <ul class="filtres">
-      {filtres.map((filtre) => <li><a href={chemin(filtre ? `recettes/categorie/${filtre}` : 'recettes')}
-        aria-current={filtre === categorie ? 'page' : undefined}>{filtre ? categories[filtre] : 'Toutes'}</a></li>)}
-    </ul>
-  </nav>
-  <section aria-labelledby="resultats">
-    <h2 id="resultats">{categorie ? `Recettes : ${titre.toLowerCase()}` : 'À cuisiner'}</h2>
-    <CartesRecettes {recettes} />
+  <form class="recherche-recettes" role="search" hidden>
+    <label for="recherche">Rechercher une recette</label>
+    <input id="recherche" name="q" type="search" placeholder="Nom ou description" autocomplete="off" />
+    <fieldset>
+      <legend>Catégorie</legend>
+      <div class="filtres">
+        {filtres.map((filtre) => (
+          <label><input type="radio" name="categorie" value={filtre} checked={!filtre} /><span>{filtre ? categories[filtre] : 'Toutes'}</span></label>
+        ))}
+      </div>
+    </fieldset>
+  </form>
+  <noscript><p>Activez JavaScript pour rechercher et filtrer les recettes.</p></noscript>
+  <section aria-label="Résultats des recettes">
+    <p class="nombre-resultats" role="status" aria-live="polite" hidden></p>
+    <CartesRecettes {recettes} filtrable />
+    <p class="aucun-resultat" hidden>Aucune recette ne correspond à ces filtres. Essayez une autre recherche ou catégorie.</p>
   </section>
 </Site>
 
+<script>
+  import { correspondAuxFiltres } from '../lib/filtrer-recettes.mjs';
+
+  const formulaire = document.querySelector<HTMLFormElement>('.recherche-recettes');
+  const recherche = formulaire?.querySelector<HTMLInputElement>('#recherche');
+  const categories = formulaire?.querySelectorAll<HTMLInputElement>('input[name="categorie"]');
+  const cartes = document.querySelectorAll<HTMLElement>('.carte[data-categorie]');
+  const nombre = document.querySelector<HTMLElement>('.nombre-resultats');
+  const aucun = document.querySelector<HTMLElement>('.aucun-resultat');
+
+  if (formulaire && recherche && categories && nombre && aucun) {
+    const appliquer = () => {
+      const categorie = formulaire.elements.namedItem('categorie');
+      const valeur = categorie instanceof RadioNodeList ? categorie.value : '';
+      let total = 0;
+      cartes.forEach((carte) => {
+        const visible = correspondAuxFiltres(carte.dataset.recherche ?? '', carte.dataset.categorie ?? '', recherche.value, valeur);
+        carte.hidden = !visible;
+        if (visible) total++;
+      });
+      nombre.textContent = `${total} recette${total === 1 ? '' : 's'}`;
+      aucun.hidden = total !== 0 || cartes.length === 0;
+    };
+
+    const lireUrl = () => {
+      const params = new URLSearchParams(location.search);
+      recherche.value = params.get('q') ?? '';
+      const categorie = params.get('categorie') ?? '';
+      const choix = Array.from(categories).find((option) => option.value === categorie);
+      (choix ?? categories[0]).checked = true;
+      appliquer();
+    };
+
+    const enregistrer = (nouvelleEntree: boolean) => {
+      const url = new URL(location.href);
+      const categorie = formulaire.elements.namedItem('categorie');
+      const valeur = categorie instanceof RadioNodeList ? categorie.value : '';
+      for (const [cle, valeurFiltre] of [['q', recherche.value], ['categorie', valeur]]) {
+        if (valeurFiltre) url.searchParams.set(cle, valeurFiltre);
+        else url.searchParams.delete(cle);
+      }
+      if (nouvelleEntree) history.pushState(null, '', url);
+      else history.replaceState(null, '', url);
+      appliquer();
+    };
+
+    formulaire.addEventListener('submit', (event) => event.preventDefault());
+    recherche.addEventListener('input', () => enregistrer(false));
+    categories.forEach((option) => option.addEventListener('change', () => enregistrer(true)));
+    window.addEventListener('popstate', lireUrl);
+    formulaire.hidden = false;
+    nombre.hidden = false;
+    lireUrl();
+  }
+</script>
+
 <style>
-  .filtres { list-style: none; margin-block: 1.5rem 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .65rem; }
-  .filtres a { display: block; background: var(--papier); border: 1px solid var(--filet); border-radius: 2rem; padding: .45rem 1rem; text-decoration: none; }
-  .filtres a:not([aria-current]):hover { background: var(--doux); border-color: var(--accent); }
-  .filtres [aria-current] { background: var(--accent); color: var(--sur-accent); border-color: var(--accent); }
-  .filtres [aria-current]:hover { background: var(--accent-survol); border-color: var(--accent-survol); }
+  .recherche-recettes { margin-block: 1.5rem 2rem; }
+  .recherche-recettes > label, legend { display: block; font-weight: bold; margin-bottom: .4rem; }
+  input[type="search"] { width: min(100%, 28rem); padding: .6rem .8rem; border: 1px solid var(--filet); border-radius: .45rem; background: var(--papier); color: var(--texte); font: inherit; }
+  fieldset { border: 0; padding: 0; margin: 1.25rem 0 0; }
+  .filtres { display: flex; flex-wrap: wrap; gap: .65rem; }
+  .filtres label { cursor: pointer; }
+  .filtres input { position: absolute; opacity: 0; }
+  .filtres span { display: block; background: var(--papier); border: 1px solid var(--filet); border-radius: 2rem; padding: .45rem 1rem; }
+  .filtres input:not(:checked) + span:hover { background: var(--doux); border-color: var(--accent); }
+  .filtres input:checked + span { background: var(--accent); color: var(--sur-accent); border-color: var(--accent); font-weight: bold; }
+  .filtres input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .nombre-resultats { color: var(--attenue); }
 </style>
